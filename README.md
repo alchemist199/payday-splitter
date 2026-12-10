@@ -23,6 +23,16 @@ Base Sepolia (84532)                      Lasna (5318007)
 3. The reactive contract on Lasna sees the event. It skips dust below `minSalary` (default 100 USDC). It skips repeats inside the cooldown (default 60 seconds). If the salary is at or above `bigPaydayThreshold` (default 1000 USDC), it adds `savingsBoostBps` (default 1000, that is 10 percent) to the savings share, taken from investing.
 4. If all checks pass, it requests a callback. The vault splits the pending salary to the three buckets and emits `SalaryDistributed`.
 
+## Defaults at a glance
+
+| Setting | Default |
+|---|---|
+| Split, spending / savings / investing | 50 / 30 / 20 |
+| `minSalary`, dust skipped below this | 100 USDC |
+| Cooldown between splits | 60 seconds |
+| `bigPaydayThreshold` | 1000 USDC |
+| `savingsBoostBps` on a big payday | 1000, that is 10 percent, taken from investing |
+
 ## Contracts
 
 MockToken, Base Sepolia. Mintable ERC20 mock, 6 decimals, minter role.
